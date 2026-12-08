@@ -8,7 +8,7 @@ CHANGELOG.md[SV4T]: F:记录候选与已发布渠道的版本演进和验证证�
 GYCWindowPolicy.podspec[FV7T]: F:定义iOS窗口工具与可选Kuikly receiver的Git Pod产品 | R:code:ios/Sources/GYCWindowPolicy/WindowPolicy.swift,code:ios/Sources/GYCSystemActionsKuikly/GycSystemActionsModule.swift | A:GYCWindowPolicy/Core,GYCWindowPolicy/Kuikly | S:默认仅Core，Kuikly子产品依赖Renderer且不携带KMP framework
 LICENSE[SG3M]: F:声明Apache 2.0许可的使用、分发、专利与免责条件 | R:- | A:- | S:-
 Package.swift[FV6T]: F:将GYCWindowPolicy原生Swift目录声明为iOS14起的SPM库 | R:code:ios/Sources/GYCWindowPolicy/WindowPolicy.swift | A:GYCWindowPolicy | S:SPM产品不包含Kuikly receiver
-README.md[SG7M]: F:说明包含系统动作和窗口 lease 的三端产品、装配与使用入口 | R:code:docs/功能与平台差异.md,code:docs/接入指南.md | A:SystemActions,WindowPolicy | S:OHOS 等待串行更新和释放；系统受理回执不保证业务操作完成
+README.md[SG7M]: F:说明三端系统动作和窗口 lease 的产品、接线与渠道版本 | R:code:docs/功能与平台差异.md,code:docs/接入指南.md | A:SystemActions,WindowPolicy | S:OHOS HAR 独立采用最低API20；窗口等待串行更新与释放，系统受理不保证业务完成
 build.gradle.kts[FV6T]: F:固定Kotlin及AGP插件并配置所有模块的组、候选版本和Maven许可 | R:code:settings.gradle.kts | A:- | S:VERSION环境变量可覆盖默认1.1.3
 gradle.properties[FV4T]: F:配置Gradle堆、AndroidX和不可用Native目标处理 | R:- | A:- | S:-
 gradlew[EV4S]: F:解析Java环境和平台路径后启动Gradle Wrapper | R:code:gradle/wrapper/gradle-wrapper.properties | A:GradleWrapperMain | S:-
@@ -21,10 +21,10 @@ settings.gradle.kts[FV7T]: F:声明组件模块及插件、依赖仓库并将Kui
 ===/Users/guoyang/.codex/worktrees/aoci-system-actions/system-actions/docs/===
 0.2.0-rc.4发布验收.md[SV4T]: F:保留rc.4发布、构建、消费及未验证边界的历史记录 | R:code:README.md | A:- | S:历史验收不证明当前版本或Registry现状
 0.2.0-rc.5候选验收.md[SV4T]: F:记录rc.5共同文件入口及配套原生产物的候选验收 | R:code:docs/接入指南.md | A:- | S:-
-功能与平台差异.md[SG7S]: F:维护系统动作、窗口、观察与剪贴板的三端合同及验证边界 | R:code:system-actions-core/src/commonMain/kotlin/io/github/gycrosskit/systemactions/SystemActions.kt,code:docs/接入指南.md | A:- | S:Requested仅表示系统受理，iOS隐私遮罩不能承诺防止静态截图
+功能与平台差异.md[SG7S]: F:维护三端系统动作、窗口、观察与剪贴板合同和验证边界 | R:code:system-actions-core/src/commonMain/kotlin/io/github/gycrosskit/systemactions/SystemActions.kt,code:docs/接入指南.md | A:- | S:HAR最低API20、目标API22；Requested仅表示系统受理，iOS隐私遮罩不能防止静态截图
 完整源码审查.md[SQ4S]: F:保存历史生产文件审查范围、修复点、实际验证与未验收事项 | R:code:docs/开发与验证.md | A:- | S:-
-开发与验证.md[SV7S]: F:给出项目编译、行为测试、原生接线和各渠道消费的验证入口 | R:code:scripts/build.sh,code:docs/功能与平台差异.md | A:- | S:生产编译不串联独立消费者，历史Actions记录不代替当前精确源码回执
-接入指南.md[SG7L]: F:说明KMP、Swift和HAR安装及系统动作、商店、窗口和观察的宿主接线 | R:code:README.md,code:docs/功能与平台差异.md | A:- | S:宿主负责品牌商店策略、URL白名单和owner生命周期，iOS handler必须从已有Shared导出
+开发与验证.md[SV7S]: F:给出编译、行为测试、原生接线与分渠道消费的验证入口 | R:code:scripts/build.sh,code:docs/功能与平台差异.md | A:- | S:生产编译不串联独立消费者；API20 HAR候选与Maven及Pod分版，历史记录不替代精确源码回执
+接入指南.md[SG7L]: F:说明KMP、Swift及Harmony HAR安装和系统动作、商店、窗口、观察接线 | R:code:README.md,code:docs/功能与平台差异.md | A:- | S:宿主负责品牌商店、URL白名单及owner生命周期；API20待验系统设置Ability跳转，iOS handler从既有Shared导出
 
 ===/Users/guoyang/.codex/worktrees/aoci-system-actions/system-actions/gradle/===
 native-toolchain.properties[FV5T]: F:声明Kotlin Native工具链版本、目标集合及修订 | R:- | A:- | S:-
@@ -51,7 +51,7 @@ run.sh[TV5T]: F:编译UIKit替身、真实策略Swift库和断言程序并执行
 app.json5[FV3T]: F:声明鸿蒙构建工程的bundle及展示资源引用 | R:code:ohos/build-profile.json5 | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-system-actions/system-actions/ohos/===
-build-profile.json5[FV6T]: F:配置API22 HarmonyOS产品并注册SystemActionsNative模块 | R:code:ohos/system-actions-native/build-profile.json5 | A:SystemActionsNative@default | S:target与compatible均为6.0.2(22)
+build-profile.json5[FV6T]: F:设置SystemActionsNative默认HarmonyOS产品的目标与兼容版本 | R:code:ohos/system-actions-native/build-profile.json5 | A:SystemActionsNative@default | S:目标6.0.2(22)决定目标语义，兼容6.0.0(20)决定包的安装下限
 hvigorfile.ts[FV4T]: F:将鸿蒙工程接入Hvigor appTasks | R:code:ohos/build-profile.json5 | A:- | S:-
 oh-package.json5[FV3T]: F:声明鸿蒙工程包模型与空依赖集合 | R:- | A:- | S:-
 
@@ -59,17 +59,17 @@ oh-package.json5[FV3T]: F:声明鸿蒙工程包模型与空依赖集合 | R:- | 
 hvigor-config.json5[FV3T]: F:声明Hvigor模型版本及空执行和依赖配置 | R:- | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-system-actions/system-actions/ohos/system-actions-native/===
-CHANGELOG.md[SV4T]: F:记录HAR渠道系统动作能力与候选发布版本的变更 | R:code:ohos/system-actions-native/README.md | A:- | S:-
+CHANGELOG.md[SV4T]: F:记录系统动作HAR独立版本、最低API调整和设备验收边界 | R:code:ohos/system-actions-native/README.md | A:- | S:-
 Index.ets[LE7T]: F:导出HAR系统动作、Renderer Module、窗口策略及窗口类型的公共入口 | R:code:ohos/system-actions-native/src/main/ets/SystemActions.ets,code:ohos/system-actions-native/src/main/ets/GycSystemActionsModule.ets,code:ohos/system-actions-native/src/main/ets/WindowPolicy.ets | A:SystemActions,GycSystemActionsModule,WindowPolicyController | S:SystemObservations仅Module内部使用，不从包根导出
 LICENSE[SG3M]: F:声明HAR源代码的Apache2.0许可与免责条件 | R:- | A:- | S:-
-README.md[SG6T]: F:说明HAR能力、私有OHPM安装、宿主owner装配及历史渠道验证 | R:code:docs/接入指南.md | A:- | S:私仓可安装与官方Registry上架分别判断
+README.md[SG6T]: F:说明独立Harmony HAR的私仓安装、系统动作和窗口owner接线 | R:code:docs/接入指南.md | A:- | S:1.1.4为最低API20候选；私仓安装和官方Registry上架分别判断
 build-profile.json5[FV4T]: F:声明HAR的stageMode与HarmonyOS默认构建目标 | R:code:ohos/build-profile.json5 | A:- | S:-
 hvigorfile.ts[FV4T]: F:将原生模块接入Hvigor harTasks | R:code:ohos/system-actions-native/build-profile.json5 | A:- | S:-
-oh-package.json5[FV6T]: F:声明原生HAR包入口、候选版本、许可与Renderer构建依赖 | R:code:ohos/system-actions-native/Index.ets | A:@gycrosskit/system-actions-native | S:Renderer构建固定2.29.1，候选包版本1.1.3
+oh-package.json5[FV6T]: F:声明系统动作HAR包入口、候选版本、许可和Renderer依赖 | R:code:ohos/system-actions-native/Index.ets | A:@gycrosskit/system-actions-native | S:HAR 1.1.4独立于Maven与Pod，构建Renderer固定2.29.1
 
 ===/Users/guoyang/.codex/worktrees/aoci-system-actions/system-actions/ohos/system-actions-native/src/main/ets/===
 GycSystemActionsModule.ets[IE8S]: F:调度鸿蒙Renderer动作、请求取消、观察订阅与常亮lease并在销毁时撤销资源 | R:code:ohos/system-actions-native/src/main/ets/SystemActions.ets,code:ohos/system-actions-native/src/main/ets/SystemObservations.ets,code:ohos/system-actions-native/src/main/ets/WindowPolicy.ets | A:GycSystemActionsModule,call,onDestroy | S:requestId拒绝重复且终态按对象身份隔离；取消只撤等待/迟回执，share展示前检查许可；同Ability共享controller，恢复失败保留lease重试
-SystemActions.ets[IH8S]: F:实现鸿蒙系统动作、纯文本剪贴板读取、受限文件分享和可取消AppGallery请求 | R:code:ohos/system-actions-native/src/main/ets/GycSystemActionsModule.ets,code:ohos/system-actions-native/src/main/resources/rawfile/native/gyc_clipboard_bridge.h | A:SystemActions,ActionResult,ClipboardReadResult,NativeStoreRequest | S:剪贴板仅首记录已有plain文本，201映射denied；分享限定私有普通文件且逐段拒绝符号链接；AppGallery仅onAppear为requested，20秒超时且不能撤回系统页；原文不进Renderer
+SystemActions.ets[IH8S]: F:实现鸿蒙系统动作、纯文本剪贴板、受限文件分享、设置跳转和AppGallery请求 | R:code:ohos/system-actions-native/src/main/ets/GycSystemActionsModule.ets,code:ohos/system-actions-native/src/main/resources/rawfile/native/gyc_clipboard_bridge.h | A:SystemActions,ActionResult,ClipboardReadResult,NativeStoreRequest | S:剪贴板仅首记录已有plain文本且原文不进Renderer；分享限定私有普通文件且逐段拒绝符号链接；设置页由独立Ability处理；AppGallery仅onAppear为requested，20秒超时且不能撤回
 SystemObservations.ets[IU7S]: F:为Module观察当前窗口键盘vp高度和Ability实际深色配置 | R:code:ohos/system-actions-native/src/main/ets/GycSystemActionsModule.ets | A:SystemObservations,observeKeyboardHeight,observeDarkMode,dispose | S:异步Window及已排队事件按generation隔离；初始主题回调可同步stop，旧token不能停止新观察
 WindowPolicy.ets[LU8M]: F:在Ability共享串行队列中管理隐私、常亮和独占全屏lease并恢复窗口基线 | R:code:ohos/system-actions-native/src/main/ets/GycSystemActionsModule.ets | A:WindowPolicyController,WindowPolicyLease,FullscreenWindowLease,FullscreenWindowPolicy | S:入队和await后都校验owner代次，旧exit不恢复后继；恢复各项独立尝试且失败保留基线重试；常亮不调用无变化的privacy API，策略数组在构造时复制
 
@@ -96,7 +96,7 @@ build.sh[OV7T]: F:提供Android、iOS、Harmony生产编译和Maven/HAR打包的
 check-maven.py[TV8S]: F:校验实际Maven仓库的坐标、POM许可、变体引用、文件摘要及可选字节码上限 | R:code:scripts/test-check-maven.py | A:- | S:校验全部变体含可选项及四种sidecar；SNAPSHOT解析当前时间戳文件，publication集合须精确匹配，坏引用不能靠消费者编译掩盖
 check-public-maven.py[TV8M]: F:从公开端点核验不可变JitPack状态、准确源码及全部publication字节和sidecar并存证 | R:code:scripts/ci-release.sh,code:scripts/check-maven.py | A:ready_state,verify,main | S:只读公开端点不取本机凭据；持久化原始失败响应，有界网络重试且证书失败不放宽校验，不能把元数据ready当作消费编译
 ci-build-kuikly-render.sh[OV7T]: F:安装固定Renderer与本地或精确远端Module Pod并编译Simulator framework | R:code:GYCWindowPolicy.podspec | A:- | S:构建目录须绝对路径，校验架构和SDK线程符号；只编译生产Pod，不生成业务App
-ci-file-actions.sh[FV6T]: F:按显式不可变版本映射是否启用文件动作消费者探针 | R:code:scripts/test-ci-file-actions.py | A:- | S:未知版本立即拒绝，不能静默关闭新增API探针
+ci-file-actions.sh[FV6T]: F:按不可变渠道版本决定是否启用文件动作消费探针 | R:code:scripts/test-ci-file-actions.py | A:- | S:API20 HAR 1.1.4保留文件动作探针；未知版本必须拒绝
 ci-java.security[FV3T]: F:设置Java正向DNS缓存一小时且不缓存负向结果 | R:code:scripts/ci-repositories.gradle | A:- | S:-
 ci-release.sh[OV7T]: F:检出不可变Tag并复用冻结安装校验及公开Maven全部publication检查 | R:code:jitpack-install.sh,code:scripts/check-maven.py,code:scripts/check-public-maven.py | A:- | S:发布身份取Tag提交及tree，不把当前候选SHA冒充已发布源码
 ci-repositories.gradle[FV6T]: F:配置可选编译缓存、强制行为测试实际执行、DNS预热和定制Kotlin仓库过滤 | R:code:scripts/ci-java.security | A:- | S:测试禁用缓存及up-to-date跳过，DNS预热失败仍由真实依赖解析裁决
@@ -104,7 +104,7 @@ ci-verify-swift-pod.py[TV7T]: F:从准确native Tag安装Git Pod并逐文件验�
 jitpack-metadata.py[OV7T]: F:移除JitPack不支持的源码和空资源变体并更新module摘要及重定向 | R:code:scripts/package-maven.sh,code:scripts/test-jitpack-metadata.py | A:normalize | S:先全量验证再改写，非空资源或无效归档必须失败，不产生部分元数据更新
 package-maven.sh[OV7T]: F:发布当前候选到本地staging、规范化元数据并生成同版本归档及摘要 | R:code:scripts/jitpack-metadata.py,code:release-pack.py | A:- | S:拒绝已有候选输出避免复用旧字节；仅打包不上传不创建Tag
 test-check-maven.py[TV6S]: F:用临时真实发布文件验证Maven门禁拒绝坏变体、摘要、许可及依赖 | R:code:scripts/check-maven.py | A:PublicationGate | S:-
-test-ci-file-actions.py[TV6T]: F:验证探针版本映射、未知版本拒绝及Maven/Pod/HAR/消费者候选版本一致 | R:code:scripts/ci-file-actions.sh,code:build.gradle.kts,code:GYCWindowPolicy.podspec,code:ohos/system-actions-native/oh-package.json5 | A:- | S:当前CHANGELOG须仅一节准确版本标题且正文有变更项
+test-ci-file-actions.py[TV6T]: F:验证文件动作版本映射、未知拒绝与Maven、Pod、HAR各自的发布合同 | R:code:scripts/ci-file-actions.sh,code:build.gradle.kts,code:GYCWindowPolicy.podspec,code:ohos/system-actions-native/oh-package.json5 | A:- | S:Maven和Pod校验其默认消费者版本；独立HAR校验精确安装说明和独立版本章节
 test-ios-module.sh[TV7S]: F:构建并运行真实SDK Module生命周期Simulator App并采集本轮完成回执 | R:code:verification/KuiklyLifecycle.swift,code:verification/ci/test_ios_module_simulator.py | A:--prepare-simulator,--cleanup-simulator | S:使用本轮随机run_id原子回执，PID或console不能通过；90秒边界后采集有界日志，独占设备在退出时清理
 test-jitpack-metadata.py[TV6T]: F:使用真实ZIP和metadata验证空资源裁剪、重定向、sidecar及失败前零改写 | R:code:scripts/jitpack-metadata.py | A:PublicationContracts | S:-
 
