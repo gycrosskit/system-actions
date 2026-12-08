@@ -122,7 +122,7 @@ export class SystemActions {
   /** 打开当前应用的系统设置页，返回系统受理状态。 */
   async openAppSettings(): Promise<ActionResult> {
     try {
-      // API 22 的系统设置协议；更高版本官方 API 不作为当前最低要求。
+      // 系统设置页由独立 Ability 提供，版本间的跳转行为需在设备上验证。
       await this.context.startAbility({
         bundleName: 'com.huawei.hmos.settings',
         abilityName: 'com.huawei.hmos.settings.MainAbility',
