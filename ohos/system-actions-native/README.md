@@ -1,11 +1,11 @@
 # GY CrossKit System Actions Native
 
-HAR／私有 OHPM `1.1.2` 已发布并完成独立远程消费验证。剪贴板读取兼容首条富文本记录已有的纯文本表示；Maven 保留 `1.1.1`，Swift/Git Pod 保留 `native-1.0.2`。
+HAR／私有 OHPM 候选 `1.1.4` 的最低兼容版本为 HarmonyOS 6.0.0（API 20），目标版本为 6.0.2（API 22）。剪贴板读取兼容首条富文本记录已有的纯文本表示；Maven 保留 `1.1.1`，Swift/Git Pod 保留 `native-1.0.2`。
 
 配置组织只读 scope 后安装：
 
 ```sh
-ohpm install @gycrosskit/system-actions-native@1.1.2
+ohpm install @gycrosskit/system-actions-native@1.1.4
 ```
 
 > Maven/HAR 与私有 OHPM `1.1.1` 已发布并完成精确消费，新增宿主商店策略回调；Swift/Git Pod 保留 `native-1.0.2`。原件与设备边界统一见[商店策略验证](../../docs/功能与平台差异.md#商店策略验证)，旧标签与制品不变。
@@ -14,7 +14,7 @@ ohpm install @gycrosskit/system-actions-native@1.1.2
 
 HAR **0.2.0-rc.4** 已提供剪贴板、普通私有文件分享和复用 WindowPolicy lease 的常亮；既有发布/Registry验收见根README及rc.5验收记录。此版 Maven/Swift 补充 Android/iOS 原生观察和全屏，不能由本 HAR 安装推导 Android/iOS 已接线。下列历史版本渠道记录保留其记录时点：
 
-下列命令仅通过私有 OHPM 安装精确版本：
+历史 `1.1.2` 通过私有 OHPM 安装：
 
 ```sh
 ohpm install @gycrosskit/system-actions-native@1.1.2
@@ -29,7 +29,7 @@ HAR `1.0.1` 已包含 `GycSystemActionsModule(actions, windowPolicy)`：同一 A
 以下为已有渠道历史记录，不替代此版验收。
 
 
-HarmonyOS API 22 的拨号、HTTP(S) 外链、应用设置和商店能力，含可注入共享 `SystemActions` 的 Kuikly Renderer Module。
+HarmonyOS 提供拨号、HTTP(S) 外链、应用设置和商店能力，含可注入共享 `SystemActions` 的 Kuikly Renderer Module。
 
 `0.1.1` 已在 OHPM Registry 发布；`0.1.2` 的[独立 GitHub Release 归档](https://github.com/gycrosskit/system-actions/releases/tag/har-0.1.2)已发布并完成远程下载、校验、安装和编译。OHPM 已接受 `0.1.2` 提交，当时审核中，Registry 精确安装尚不可用。
 

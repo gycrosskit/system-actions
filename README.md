@@ -4,7 +4,7 @@
 
 Kuikly 由宿主统一选择版本；组件构建基线、允许范围及消费验证边界见[功能与平台差异](docs/功能与平台差异.md#kuikly-版本与宿主选择)。
 
-统一版本候选为 `1.1.3`：Maven、Swift/Git Pod、私有 OHPM 待本地验证和新版 Jenkins release 发布。生产 API 与平台实现不变，Renderer 固定为原有 `2.29.1`；旧 `1.1.2` Tag、制品和摘要不覆盖。[候选变更](CHANGELOG.md#113)不代表新渠道已经可用。
+Maven 与 Swift/Git Pod 候选版本为 `1.1.3`，HarmonyOS HAR／私有 OHPM 候选版本为 `1.1.4`。生产 API 与平台实现不变，Renderer 固定为原有 `2.29.1`；旧 `1.1.2` Tag、制品和摘要不覆盖。[候选变更](CHANGELOG.md#113)不代表新渠道已经可用。
 
 > 当前已发布：Maven `1.1.1`、HAR 与私有 OHPM `1.1.2`，包含宿主商店策略接线；Swift/Git Pod 保留 `1.0.2`（`native-1.0.2`）。旧 Tag、归档与摘要不变；精确渠道验收及设备边界统一见[商店策略验证](docs/功能与平台差异.md#商店策略验证)。
 
@@ -42,7 +42,7 @@ Swift `0.2.0-rc.8` 补充 iOS `SystemObservations.observeKeyboardHeight(_:onFram
 | --- | --- |
 | `system-actions-core` | Android API 24+ / iOS（宿主基线 iOS 14+）；公共 `SystemActions` 与原生实现 |
 | `system-actions-kuikly` | Android/iOS/OHOS Kotlin Module、Android receiver；Kuikly `2.29.1-2.0.21-ohos` |
-| `@gycrosskit/system-actions-native` | HarmonyOS API 22 兼容 HAR；原生 ArkTS 和 Kuikly Renderer Module，render `^2.29.1` |
+| `@gycrosskit/system-actions-native` | HarmonyOS API 20 兼容 HAR，目标 API 22；原生 ArkTS 和 Kuikly Renderer Module，render `^2.29.1` |
 
 KMP 工具链基线为 OpenHarmony Kotlin `2.2.21-1.0.0` / JDK 21 / Gradle 8.11.1 / AGP 8.10.1。iOS 编译链接需 macOS / Xcode，OHOS 需匹配 Native SDK。Core 的 OHOS 和 JVM 变体仅包含公共 API；JVM 不提供桌面系统动作。
 
@@ -54,7 +54,7 @@ Android Core 提供常亮和 `FLAG_SECURE` lease、`AndroidFileActions`；iOS �
 Swift Package / Git Pod 提供常亮、录屏/镜像黑遮罩与 UIKit 工具，同版 KMP Core 提供文件分享与剪贴板。
 OHOS HAR 的 fullscreen/privacy 在同一 Ability 共用一个 `WindowPolicyController` 与队列，窗口 layout/fullscreen
 分别保存；跨 View 接管累计恢复已修改的窗口状态。宿主输入方向、系统栏目标和业务录屏准入。
-iOS 使用公开 UIKit，无法阻止静态截图。Android API 24+、iOS 14+、HarmonyOS API 22。
+iOS 使用公开 UIKit，无法阻止静态截图。Android API 24+、iOS 14+、HarmonyOS API 20+。
 
 ```kotlin
 val lease = AndroidWindowPolicy.acquire(activity.window) // 主线程，默认常亮且禁录
@@ -134,7 +134,7 @@ HarmonyOS 原生宿主：
 
 ```sh
 # 当前配套 HAR；按精确版本安装
-ohpm install @gycrosskit/system-actions-native@1.1.2
+ohpm install @gycrosskit/system-actions-native@1.1.4
 ```
 
 Kotlin 插件仓库及 Kuikly 双侧注册见[接入指南](docs/接入指南.md)。此版 Maven rc.6 配套 HAR rc.5，Swift Package/Git Pod 使用 rc.6；HAR rc.4 的精确 Registry 查询与专属空缓存安装记录见 [rc.5 验收](docs/0.2.0-rc.5候选验收.md)，固定 Release HAR 校验/消费结果见 [rc.4 发布验收](docs/0.2.0-rc.4发布验收.md)。上一版 rc.3 的 SHA 安装步骤保留在接入指南历史段落。历史 Registry `0.1.1` 不含 Window 策略，不能替代当前 HAR；此版 Maven/Swift 包含 Android/iOS 观察/全屏 API，仍需宿主显式接线。
