@@ -3,7 +3,7 @@
 ===/Users/guoyang/.codex/worktrees/aoci-system-actions/system-actions/===
 .gitattributes[FV5T]: F:约束文本检出为LF以保持AOCI字节指纹跨平台一致 | R:- | A:- | S:二进制由Git自动识别，不转换内容
 .gitignore[FV4T]: F:排除工具链缓存、原生产物及本机MCP配置 | R:- | A:- | S:-
-AGENTS.md[SG7S]: F:规定系统动作组件的开发、评审和AOCI认知维护流程 | R:code:docs/开发与验证.md | A:- | S:本库负责通用原生能力，品牌商店与业务策略由宿主装配
+AGENTS.md[SG7T]: F:规定系统动作与窗口租约的差异评审、专项检查、受控验证和索引维护 | R:code:docs/开发与验证.md | A:- | S:Requested 只表示受理。旧租约不可恢复新 owner 的状态，最后一个 owner 释放后才恢复窗口基线，宿主文件仍归宿主
 CHANGELOG.md[SV4T]: F:记录候选与已发布渠道的版本演进和验证证据 | R:code:README.md | A:- | S:1.1.3为候选，不能据日志宣称渠道已发布
 GYCWindowPolicy.podspec[FV7T]: F:定义iOS窗口工具与可选Kuikly receiver的Git Pod产品 | R:code:ios/Sources/GYCWindowPolicy/WindowPolicy.swift,code:ios/Sources/GYCSystemActionsKuikly/GycSystemActionsModule.swift | A:GYCWindowPolicy/Core,GYCWindowPolicy/Kuikly | S:默认仅Core，Kuikly子产品依赖Renderer且不携带KMP framework
 LICENSE[SG3M]: F:声明Apache 2.0许可的使用、分发、专利与免责条件 | R:- | A:- | S:-
