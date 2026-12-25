@@ -1,11 +1,11 @@
 # GY CrossKit System Actions Native
 
-HAR／私有 OHPM 候选 `1.1.4` 的最低兼容版本为 HarmonyOS 6.0.0（API 20），目标版本为 6.0.2（API 22）。剪贴板读取兼容首条富文本记录已有的纯文本表示；Maven 保留 `1.1.1`，Swift/Git Pod 保留 `native-1.0.2`。
+HAR／私有 OHPM 候选 `1.1.5` 的最低兼容版本为 HarmonyOS 5.0.2（API 14），目标版本为 6.0.2（API 22）。剪贴板读取兼容首条富文本记录已有的纯文本表示；Maven 保留 `1.1.1`，Swift/Git Pod 保留 `native-1.0.2`。
 
 配置组织只读 scope 后安装：
 
 ```sh
-ohpm install @gycrosskit/system-actions-native@1.1.4
+ohpm install @gycrosskit/system-actions-native@1.1.5
 ```
 
 > Maven/HAR 与私有 OHPM `1.1.1` 已发布并完成精确消费，新增宿主商店策略回调；Swift/Git Pod 保留 `native-1.0.2`。原件与设备边界统一见[商店策略验证](../../docs/功能与平台差异.md#商店策略验证)，旧标签与制品不变。
